@@ -2718,16 +2718,42 @@ END FUNCTION FindValidChannelIndx
 
    ELSE
       IndexCharAry = -1
-      IF (CAry(ILo)=="M10N1FDXI") THEN !! MODIFIED TO GET ADDITIONAL DRAG OUTPUT UP TO 16 MEMBERS
+      IF (CAry(ILo)=="M10N1FDXI") THEN !! MODIFIED TO GET ADDITIONAL DRAG and INERTIA OUTPUT UP TO 16 MEMBERS
          IF (CVal(1:1) == 'M' .AND. CVal(3:3) /= 'N' .AND. CVal(6:7) == 'FD') THEN 
             IHi = 190 !! ASCII alphabet sorting doesnt work as intended for the additional members output
          ELSE
             ILo = 190 !! Index for the starting point of the original output 
          END IF
       END IF
+      IF (CAry(ILo)=="M10N1FAMXI") THEN !! MODIFIED TO GET ADDITIONAL ADDED MASS OUTPUT UP TO 16 MEMBERS
+         IF (CVal(1:1) == 'M' .AND. CVal(3:3) /= 'N' .AND. CVal(6:8) == 'FAM') THEN 
+            IHi = 379 !! ASCII alphabet sorting doesnt work as intended for the additional members output
+         ELSE
+            ILo = 379 !! Index for the starting point of the original output 
+         END IF
+      END IF
+      IF (CAry(ILo)=="M10N1FIXI") THEN !! MODIFIED TO GET ADDITIONAL INERTIA OUTPUT UP TO 16 MEMBERS
+         IF (CVal(1:1) == 'M' .AND. CVal(3:3) /= 'N' .AND. CVal(6:7) == 'FI') THEN 
+            IHi = 568 !! ASCII alphabet sorting doesnt work as intended for the additional members output
+         ELSE
+            ILo = 568 !! Index for the starting point of the original output 
+         END IF
+      END IF
       DO WHILE ( IHi-ILo > 1 )
 
          IMid = ( IHi + ILo )/2
+
+         IF ( CVal == "M10N1FAMXI") THEN ! only this load is not found otherwise...
+            IndexCharAry = 190 !! MODIFIED TO GET ADDITIONAL INERTIA OUTPUT UP TO 16 MEMBERS
+
+            EXIT
+         END IF
+
+         IF ( CVal == "M10N1FIXI") THEN ! only this load is not found otherwise...
+            IndexCharAry = 379 !! MODIFIED TO GET ADDITIONAL INERTIA OUTPUT UP TO 16 MEMBERS
+
+            EXIT
+         END IF
 
          IF( CVal > CAry(IMid) ) THEN
             ILo = IMid

@@ -1,3 +1,34 @@
+### Extra stuff to ignore
+*.vtk
+*.sum
+*.out
+*.log
+*.dat
+*.txt
+*.vtp
+*.chkp
+*.docx
+*.zip
+*.ech
+*.fst
+*.outb
+*.1
+*.2
+*.3
+*.12d
+*.hst
+*.12s
+*.ss
+*.ssexctn
+
+
+
+
+
+#########################
+
+
+
 # Compiled Object files
 *.slo
 *.lo
